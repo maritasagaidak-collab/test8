@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Курси</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        {% if session.get('user') %}
+            <a href="{{ url_for('logout') }}">LogOut</a>
+        {% else %}
+            <a href="{{ url_for('login') }}">Login</a>
+        {% endif %}
+    </nav>
+
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <div class="flash-container">
+          {% for msg in messages %}
+            <p>{{ msg }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <div class="container">
+        <h1>НАВЧАЛЬНІ КУРСИ</h1>
+        <p class="subtitle">На цій сторінці ви можете переглянути курси з програмування</p>
+
+        <div class="courses-grid">
+            <div class="course-card">
+                <img src="{{ url_for('static', filename='images/python.png') }}" alt="Python">
+                <h3>Програмування</h3>
+                <p>Технологія: Python</p>
+                <p>Рівень: Середній</p>
+                <button class="buy-btn">Купити</button>
+            </div>
+
+            <div class="course-card">
+                <img src="{{ url_for('static', filename='images/html.png') }}" alt="HTML">
+                <h3>Верстка</h3>
+                <p>Технологія: HTML / CSS</p>
+                <p>Рівень: Середній</p>
+                <button class="buy-btn">Купити</button>
+            </div>
+
+            <div class="course-card">
+                <img src="{{ url_for('static', filename='images/sql.png') }}" alt="SQL">
+                <h3>Бази даних</h3>
+                <p>Технологія: SQL</p>
+                <p>Рівень: Початковий</p>
+                <button class="buy-btn">Купити</button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
